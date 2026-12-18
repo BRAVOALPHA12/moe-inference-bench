@@ -2,9 +2,9 @@
 
 **39% faster token generation. 85% more time per passing solution.** What happened between the first token and the last?
 
-[![Watch the benchmark walkthrough. Four experts versus eight on 256 MBPP tasks. Median throughput rose from 25.32 to 35.28 tokens per second, but output grew 3.87 times and time per passing solution rose from 7.49 to 13.85 seconds.](docs/speed.gif)](docs/moe-inference-bench.mp4)
+[![More experts, better code? Watch four versus eight active experts on the same coding tasks.](docs/moe-inference-bench.jpg)](docs/moe-inference-bench.mp4)
 
-**[▶ Can four experts beat eight at writing code?](docs/moe-inference-bench.mp4)** · 2:07 · Narrated with captions · [Download MP4 (17.7 MB)](https://github.com/BRAVOALPHA12/moe-inference-bench/raw/refs/heads/main/docs/moe-inference-bench.mp4) · [Subtitles](docs/moe-inference-bench.srt)
+**[▶ Watch the benchmark walkthrough](docs/moe-inference-bench.mp4)** · 2:07 · Narrated with captions · [Download MP4 (18.1 MB)](https://github.com/BRAVOALPHA12/moe-inference-bench/raw/refs/heads/main/docs/moe-inference-bench.mp4) · [Subtitles](docs/moe-inference-bench.srt)
 
 Follow one coding problem from the prompt to the test results, then see why the same shortcut saved 5.44 seconds on one task and cut off the entire program on another.
 
@@ -13,6 +13,8 @@ Use this toolkit to compare **local LLMs on your own tasks** with llama.cpp. Cha
 [Run your own models](#run-your-own-models) · [Replay without a GPU](#a-result-you-can-check-without-a-gpu) · [Technical graphs](#technical-graphs) · [Full results](RESULTS.md) · [Apache 2.0](LICENSE)
 
 ## A result you can check without a GPU
+
+![Four experts versus eight on 256 MBPP tasks. Median throughput rose from 25.32 to 35.28 tokens per second, but output grew 3.87 times and time per passing solution rose from 7.49 to 13.85 seconds.](docs/speed.gif)
 
 We ran Qwen4-35B-A3B (UD-IQ2_XS) on a 6 GiB RTX 3060 Laptop GPU with CPU expert offload. On the same 256 graded MBPP programming problems, four active experts produced **76,955 tokens** against **19,908** with eight. Median decoding speed rose from 25.32 to 35.28 tokens per second, but there were nearly four times as many tokens to generate.
 
