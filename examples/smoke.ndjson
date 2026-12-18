@@ -1,0 +1,4 @@
+{"id":"sum","task":"arithmetic","prompt":"Return only the integer result of 18 + 23.","gold":"41","metric":"exact"}
+{"id":"product","task":"arithmetic","prompt":"Compute 12 times 12. End with 'The answer is N.'","gold":"144","metric":"number"}
+{"id":"choice","task":"logic","prompt":"Which is larger? A) 8 B) 11 C) 3 D) 2. End with Answer: followed by the letter.","gold":"B","metric":"choice"}
+{"id":"explain","task":"generation","prompt":"Explain attention in two sentences.","metric":"unscored"}

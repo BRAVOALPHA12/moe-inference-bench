@@ -1,0 +1,966 @@
+{
+  "draws": 20000,
+  "seed": 80973,
+  "direction": [
+    "k4",
+    "k8"
+  ],
+  "scorer": "ok",
+  "tasks": {
+    "gsm8k": {
+      "all_timings": {
+        "k4": {
+          "n": 32,
+          "wall_s": 308.14102349998575,
+          "tokens": 8397,
+          "median_tps": 34.91703397226879,
+          "prefill_s": 67.105628,
+          "decode_s": 240.876838,
+          "capped": 1
+        },
+        "k8": {
+          "n": 32,
+          "wall_s": 435.7039350999985,
+          "tokens": 7759,
+          "median_tps": 23.985202815321568,
+          "prefill_s": 100.31519,
+          "decode_s": 335.20662699999997,
+          "capped": 0
+        }
+      },
+      "timing_ci95": {
+        "median_tps_ratio": [
+          1.4157996033515192,
+          1.538127367168581
+        ],
+        "median_wall_delta_s": [
+          -6.1506841000009445,
+          -2.3801423000040813
+        ]
+      },
+      "primary": {
+        "n": 32,
+        "passes": [
+          29,
+          31
+        ],
+        "seconds": [
+          308.14102349998575,
+          435.7039350999985
+        ],
+        "tokens": [
+          8397,
+          7759
+        ],
+        "seconds_per_pass": [
+          10.625552534482267,
+          14.054965648387048
+        ],
+        "seconds_per_pass_ratio": 0.755999893582213,
+        "accuracy_delta_pp": -6.25,
+        "wall_ratio": 0.7072257068994896,
+        "token_ratio": 1.0822270911199896,
+        "wins_only": [
+          0,
+          2
+        ],
+        "first_faster": 27,
+        "ties": 0,
+        "median_wall_delta_s": -4.310708850000083,
+        "paired_ci95": {
+          "seconds_per_pass_ratio": [
+            0.6129217804251311,
+            0.9630247729168522
+          ],
+          "accuracy_delta_pp": [
+            -15.625,
+            0.0
+          ],
+          "wall_ratio": [
+            0.5983382895637032,
+            0.8341900617968578
+          ],
+          "token_ratio": [
+            0.8640119381723859,
+            1.343210267822637
+          ]
+        },
+        "block_ci95": {
+          "seconds_per_pass_ratio": [
+            0.606128666296784,
+            0.9635007916680003
+          ],
+          "accuracy_delta_pp": [
+            -15.625,
+            0.0
+          ],
+          "wall_ratio": [
+            0.5911057092249478,
+            0.8381642857309913
+          ],
+          "token_ratio": [
+            0.8515750202045086,
+            1.3554898729718692
+          ]
+        },
+        "mcnemar_p": 0.5,
+        "time_sign_p": 0.00011307420209050179
+      },
+      "sensitivity": {
+        "neither_capped": {
+          "n": 31,
+          "passes": [
+            29,
+            30
+          ],
+          "seconds": [
+            277.0552322999865,
+            416.4943440999923
+          ],
+          "tokens": [
+            7373,
+            7412
+          ],
+          "seconds_per_pass": [
+            9.553628699999535,
+            13.883144803333076
+          ],
+          "seconds_per_pass_ratio": 0.6881458657483636,
+          "accuracy_delta_pp": -3.225806451612903,
+          "wall_ratio": 0.6652076702234182,
+          "token_ratio": 0.994738262277388,
+          "wins_only": [
+            0,
+            1
+          ],
+          "first_faster": 27,
+          "ties": 0,
+          "median_wall_delta_s": -4.472687699999369
+        },
+        "both_pass": {
+          "n": 29,
+          "passes": [
+            29,
+            29
+          ],
+          "seconds": [
+            255.55359709999175,
+            388.1398788999941
+          ],
+          "tokens": [
+            6770,
+            6869
+          ],
+          "seconds_per_pass": [
+            8.812193003447991,
+            13.38413375517221
+          ],
+          "seconds_per_pass_ratio": 0.6584059278429265,
+          "accuracy_delta_pp": 0.0,
+          "wall_ratio": 0.6584059278429265,
+          "token_ratio": 0.9855874217498908,
+          "wins_only": [
+            0,
+            0
+          ],
+          "first_faster": 25,
+          "ties": 0,
+          "median_wall_delta_s": -4.503039200004423
+        },
+        "even_blocks": {
+          "n": 16,
+          "passes": [
+            15,
+            15
+          ],
+          "seconds": [
+            160.12799240001914,
+            243.69081249999
+          ],
+          "tokens": [
+            4344,
+            4367
+          ],
+          "seconds_per_pass": [
+            10.67519949333461,
+            16.246054166666
+          ],
+          "seconds_per_pass_ratio": 0.6570949095589138,
+          "accuracy_delta_pp": 0.0,
+          "wall_ratio": 0.6570949095589138,
+          "token_ratio": 0.9947332264712617,
+          "wins_only": [
+            0,
+            0
+          ],
+          "first_faster": 13,
+          "ties": 0,
+          "median_wall_delta_s": -6.3995678999999654
+        },
+        "odd_blocks": {
+          "n": 16,
+          "passes": [
+            14,
+            16
+          ],
+          "seconds": [
+            148.0130310999666,
+            192.0131226000085
+          ],
+          "tokens": [
+            4053,
+            3392
+          ],
+          "seconds_per_pass": [
+            10.57235936428333,
+            12.000820162500531
+          ],
+          "seconds_per_pass_ratio": 0.8809697354951811,
+          "accuracy_delta_pp": -12.5,
+          "wall_ratio": 0.7708485185582835,
+          "token_ratio": 1.194870283018868,
+          "wins_only": [
+            0,
+            2
+          ],
+          "first_faster": 14,
+          "ties": 0,
+          "median_wall_delta_s": -2.7211727000067185
+        },
+        "drop_slowest_decile": {
+          "n": 28,
+          "passes": [
+            27,
+            28
+          ],
+          "seconds": [
+            234.5869107999897,
+            355.05813809998654
+          ],
+          "tokens": [
+            6248,
+            6375
+          ],
+          "seconds_per_pass": [
+            8.688404103703322,
+            12.680647789285233
+          ],
+          "seconds_per_pass_ratio": 0.685170367324985,
+          "accuracy_delta_pp": -3.5714285714285716,
+          "wall_ratio": 0.6606999970633785,
+          "token_ratio": 0.980078431372549,
+          "wins_only": [
+            0,
+            1
+          ],
+          "first_faster": 24,
+          "ties": 0,
+          "median_wall_delta_s": -4.32588460000261
+        },
+        "omit_resumed_block_6": {
+          "n": 31,
+          "passes": [
+            28,
+            30
+          ],
+          "seconds": [
+            300.5054825999832,
+            419.3616239999974
+          ],
+          "tokens": [
+            8164,
+            7514
+          ],
+          "seconds_per_pass": [
+            10.732338664285114,
+            13.978720799999913
+          ],
+          "seconds_per_pass_ratio": 0.7677625741180253,
+          "accuracy_delta_pp": -6.451612903225806,
+          "wall_ratio": 0.7165784025101569,
+          "token_ratio": 1.0865051903114187,
+          "wins_only": [
+            0,
+            2
+          ],
+          "first_faster": 26,
+          "ties": 0,
+          "median_wall_delta_s": -4.148730000000796
+        }
+      }
+    },
+    "mbpp": {
+      "all_timings": {
+        "k4": {
+          "n": 257,
+          "wall_s": 2749.9319071999853,
+          "tokens": 77979,
+          "median_tps": 35.2764166151275,
+          "prefill_s": 510.68843200000003,
+          "decode_s": 2238.1630099999998,
+          "capped": 18,
+          "multi_block": 88,
+          "tail_gt20": 157,
+          "tail_chars": 138974,
+          "chars": 230876,
+          "grade_counts": {
+            "failed": 59,
+            "pass": 196,
+            "reference_failed": 1,
+            "resource_limit": 1
+          }
+        },
+        "k8": {
+          "n": 257,
+          "wall_s": 1610.7556852000416,
+          "tokens": 20015,
+          "median_tps": 25.31050566774537,
+          "prefill_s": 781.221522,
+          "decode_s": 828.5017809999999,
+          "capped": 3,
+          "multi_block": 2,
+          "tail_gt20": 11,
+          "tail_chars": 9213,
+          "chars": 58628,
+          "grade_counts": {
+            "failed": 43,
+            "pass": 213,
+            "reference_failed": 1
+          }
+        }
+      },
+      "timing_ci95": {
+        "median_tps_ratio": [
+          1.3852673111096632,
+          1.4022959575845537
+        ],
+        "median_wall_delta_s": [
+          2.116804700002831,
+          4.145237600001565
+        ]
+      },
+      "primary": {
+        "n": 256,
+        "passes": [
+          196,
+          213
+        ],
+        "seconds": [
+          2714.1278646999854,
+          1596.2506990000402
+        ],
+        "tokens": [
+          76955,
+          19908
+        ],
+        "seconds_per_pass": [
+          13.847591146428497,
+          7.49413473708939
+        ],
+        "seconds_per_pass_ratio": 1.8477905231534033,
+        "accuracy_delta_pp": -6.640625,
+        "wall_ratio": 1.700314284216277,
+        "token_ratio": 3.865531444645369,
+        "wins_only": [
+          16,
+          33
+        ],
+        "first_faster": 93,
+        "ties": 0,
+        "median_wall_delta_s": 3.2106265999973402,
+        "paired_ci95": {
+          "seconds_per_pass_ratio": [
+            1.595945631845624,
+            2.1353653498990837
+          ],
+          "accuracy_delta_pp": [
+            -12.109375,
+            -1.171875
+          ],
+          "wall_ratio": [
+            1.4982279268586733,
+            1.9216408884006935
+          ],
+          "token_ratio": [
+            3.1572777180538476,
+            4.755400831462359
+          ]
+        },
+        "block_ci95": {
+          "seconds_per_pass_ratio": [
+            1.609658607125441,
+            2.1510400968211996
+          ],
+          "accuracy_delta_pp": [
+            -11.068737500352103,
+            -2.255639097744361
+          ],
+          "wall_ratio": [
+            1.5212667490429126,
+            1.921648560027059
+          ],
+          "token_ratio": [
+            3.2877735978333327,
+            4.6399941511550375
+          ]
+        },
+        "mcnemar_p": 0.021294114141387155,
+        "time_sign_p": 1.438657271508775e-05
+      },
+      "sensitivity": {
+        "neither_capped": {
+          "n": 237,
+          "passes": [
+            189,
+            205
+          ],
+          "seconds": [
+            2168.477524499991,
+            1292.5329509000294
+          ],
+          "tokens": [
+            58893,
+            14325
+          ],
+          "seconds_per_pass": [
+            11.473426055555509,
+            6.305038784878192
+          ],
+          "seconds_per_pass_ratio": 1.819723311309839,
+          "accuracy_delta_pp": -6.751054852320675,
+          "wall_ratio": 1.677696126036876,
+          "token_ratio": 4.1112041884816755,
+          "wins_only": [
+            13,
+            29
+          ],
+          "first_faster": 89,
+          "ties": 0,
+          "median_wall_delta_s": 2.8003626999998232
+        },
+        "both_pass": {
+          "n": 180,
+          "passes": [
+            180,
+            180
+          ],
+          "seconds": [
+            1502.795342099933,
+            911.9835053000206
+          ],
+          "tokens": [
+            40054,
+            9291
+          ],
+          "seconds_per_pass": [
+            8.348863011666294,
+            5.066575029444559
+          ],
+          "seconds_per_pass_ratio": 1.6478317133658569,
+          "accuracy_delta_pp": 0.0,
+          "wall_ratio": 1.6478317133658567,
+          "token_ratio": 4.311053707889355,
+          "wins_only": [
+            0,
+            0
+          ],
+          "first_faster": 71,
+          "ties": 0,
+          "median_wall_delta_s": 2.4290036499951384
+        },
+        "even_blocks": {
+          "n": 127,
+          "passes": [
+            101,
+            109
+          ],
+          "seconds": [
+            1270.9192129999865,
+            788.1809293000479
+          ],
+          "tokens": [
+            35630,
+            9644
+          ],
+          "seconds_per_pass": [
+            12.583358544554322,
+            7.231017700000439
+          ],
+          "seconds_per_pass_ratio": 1.740191915800947,
+          "accuracy_delta_pp": -6.299212598425197,
+          "wall_ratio": 1.6124714082192262,
+          "token_ratio": 3.694525093322273,
+          "wins_only": [
+            10,
+            18
+          ],
+          "first_faster": 47,
+          "ties": 0,
+          "median_wall_delta_s": 2.8003626999998232
+        },
+        "odd_blocks": {
+          "n": 129,
+          "passes": [
+            95,
+            104
+          ],
+          "seconds": [
+            1443.2086516999989,
+            808.0697696999923
+          ],
+          "tokens": [
+            41325,
+            10264
+          ],
+          "seconds_per_pass": [
+            15.191670017894726,
+            7.769901631730695
+          ],
+          "seconds_per_pass_ratio": 1.95519463925451,
+          "accuracy_delta_pp": -6.976744186046512,
+          "wall_ratio": 1.7859951031651773,
+          "token_ratio": 4.026208106001559,
+          "wins_only": [
+            6,
+            15
+          ],
+          "first_faster": 46,
+          "ties": 0,
+          "median_wall_delta_s": 3.375565000002098
+        },
+        "drop_slowest_decile": {
+          "n": 230,
+          "passes": [
+            186,
+            201
+          ],
+          "seconds": [
+            1958.6891233999922,
+            1239.9878401000315
+          ],
+          "tokens": [
+            52858,
+            13960
+          ],
+          "seconds_per_pass": [
+            10.530586684946195,
+            6.169093731840952
+          ],
+          "seconds_per_pass_ratio": 1.7069908713809907,
+          "accuracy_delta_pp": -6.521739130434782,
+          "wall_ratio": 1.5796034929197227,
+          "token_ratio": 3.7863896848137535,
+          "wins_only": [
+            12,
+            27
+          ],
+          "first_faster": 89,
+          "ties": 0,
+          "median_wall_delta_s": 2.571425399994041
+        },
+        "omit_resumed_block_6": {
+          "n": 246,
+          "passes": [
+            188,
+            204
+          ],
+          "seconds": [
+            2585.3378225999986,
+            1488.1554339000213
+          ],
+          "tokens": [
+            73114,
+            18303
+          ],
+          "seconds_per_pass": [
+            13.751796928723397,
+            7.2948795779412805
+          ],
+          "seconds_per_pass_ratio": 1.8851300808730207,
+          "accuracy_delta_pp": -6.504065040650406,
+          "wall_ratio": 1.7372767411967056,
+          "token_ratio": 3.994645686499481,
+          "wins_only": [
+            16,
+            32
+          ],
+          "first_faster": 90,
+          "ties": 0,
+          "median_wall_delta_s": 3.2364780499956396
+        },
+        "neither_tail_gt20": {
+          "n": 97,
+          "passes": [
+            74,
+            86
+          ],
+          "seconds": [
+            487.7814589999689,
+            497.7617970000356
+          ],
+          "tokens": [
+            10299,
+            5186
+          ],
+          "seconds_per_pass": [
+            6.591641337837418,
+            5.787927872093437
+          ],
+          "seconds_per_pass_ratio": 1.138860311238344,
+          "accuracy_delta_pp": -12.371134020618557,
+          "wall_ratio": 0.9799495701353192,
+          "token_ratio": 1.9859236405707674,
+          "wins_only": [
+            2,
+            14
+          ],
+          "first_faster": 76,
+          "ties": 0,
+          "median_wall_delta_s": -1.0433852999922237
+        },
+        "first_tail_gt20": {
+          "n": 156,
+          "passes": [
+            121,
+            127
+          ],
+          "seconds": [
+            2186.524632700013,
+            1021.9653181000031
+          ],
+          "tokens": [
+            65425,
+            13139
+          ],
+          "seconds_per_pass": [
+            18.070451509917465,
+            8.04697100866144
+          ],
+          "seconds_per_pass_ratio": 2.245621550079793,
+          "accuracy_delta_pp": -3.8461538461538463,
+          "wall_ratio": 2.13952919338311,
+          "token_ratio": 4.97945049090494,
+          "wins_only": [
+            13,
+            19
+          ],
+          "first_faster": 15,
+          "ties": 0,
+          "median_wall_delta_s": 5.650050899999769
+        }
+      },
+      "first_block_rescore": {
+        "n": 256,
+        "passes": [
+          190,
+          213
+        ],
+        "seconds": [
+          2714.1278646999854,
+          1596.2506990000402
+        ],
+        "tokens": [
+          76955,
+          19908
+        ],
+        "seconds_per_pass": [
+          14.284883498420976,
+          7.49413473708939
+        ],
+        "seconds_per_pass_ratio": 1.9061418028319317,
+        "accuracy_delta_pp": -8.984375,
+        "wall_ratio": 1.700314284216277,
+        "token_ratio": 3.865531444645369,
+        "wins_only": [
+          14,
+          37
+        ],
+        "first_faster": 93,
+        "ties": 0,
+        "median_wall_delta_s": 3.2106265999973402
+      }
+    },
+    "mmlu": {
+      "all_timings": {
+        "k4": {
+          "n": 32,
+          "wall_s": 441.5887759000034,
+          "tokens": 12809,
+          "median_tps": 35.1564446830745,
+          "prefill_s": 78.253919,
+          "decode_s": 363.118521,
+          "capped": 0
+        },
+        "k8": {
+          "n": 32,
+          "wall_s": 661.5892188000071,
+          "tokens": 13224,
+          "median_tps": 23.93109924847466,
+          "prefill_s": 107.401499,
+          "decode_s": 553.926944,
+          "capped": 0
+        }
+      },
+      "timing_ci95": {
+        "median_tps_ratio": [
+          1.4366426195520665,
+          1.4994725214716205
+        ],
+        "median_wall_delta_s": [
+          -9.52463980000175,
+          -3.43696705000184
+        ]
+      },
+      "primary": {
+        "n": 32,
+        "passes": [
+          29,
+          30
+        ],
+        "seconds": [
+          441.5887759000034,
+          661.5892188000071
+        ],
+        "tokens": [
+          12809,
+          13224
+        ],
+        "seconds_per_pass": [
+          15.227199168965633,
+          22.052973960000237
+        ],
+        "seconds_per_pass_ratio": 0.6904827982196317,
+        "accuracy_delta_pp": -3.125,
+        "wall_ratio": 0.667466704945644,
+        "token_ratio": 0.9686176648517847,
+        "wins_only": [
+          1,
+          2
+        ],
+        "first_faster": 29,
+        "ties": 0,
+        "median_wall_delta_s": -5.912034900004073,
+        "paired_ci95": {
+          "seconds_per_pass_ratio": [
+            0.5619756537558247,
+            0.8482491765711727
+          ],
+          "accuracy_delta_pp": [
+            -15.625,
+            6.25
+          ],
+          "wall_ratio": [
+            0.5897134566078593,
+            0.7548047874327801
+          ],
+          "token_ratio": [
+            0.8316295866957033,
+            1.1224037958158948
+          ]
+        },
+        "block_ci95": {
+          "seconds_per_pass_ratio": [
+            0.6022893300288773,
+            0.8039319598728469
+          ],
+          "accuracy_delta_pp": [
+            -9.375,
+            0.0
+          ],
+          "wall_ratio": [
+            0.5934745657623515,
+            0.7556027309420671
+          ],
+          "token_ratio": [
+            0.8395852255090916,
+            1.123864872908267
+          ]
+        },
+        "mcnemar_p": 1.0,
+        "time_sign_p": 2.5560148060321808e-06
+      },
+      "sensitivity": {
+        "neither_capped": {
+          "n": 32,
+          "passes": [
+            29,
+            30
+          ],
+          "seconds": [
+            441.5887759000034,
+            661.5892188000071
+          ],
+          "tokens": [
+            12809,
+            13224
+          ],
+          "seconds_per_pass": [
+            15.227199168965633,
+            22.052973960000237
+          ],
+          "seconds_per_pass_ratio": 0.6904827982196317,
+          "accuracy_delta_pp": -3.125,
+          "wall_ratio": 0.667466704945644,
+          "token_ratio": 0.9686176648517847,
+          "wins_only": [
+            1,
+            2
+          ],
+          "first_faster": 29,
+          "ties": 0,
+          "median_wall_delta_s": -5.912034900004073
+        },
+        "both_pass": {
+          "n": 28,
+          "passes": [
+            28,
+            28
+          ],
+          "seconds": [
+            371.7634841000108,
+            557.5053832999984
+          ],
+          "tokens": [
+            10738,
+            11057
+          ],
+          "seconds_per_pass": [
+            13.277267289286101,
+            19.910906546428514
+          ],
+          "seconds_per_pass_ratio": 0.6668338911804942,
+          "accuracy_delta_pp": 0.0,
+          "wall_ratio": 0.6668338911804942,
+          "token_ratio": 0.9711494980555304,
+          "wins_only": [
+            0,
+            0
+          ],
+          "first_faster": 26,
+          "ties": 0,
+          "median_wall_delta_s": -5.793973199997708
+        },
+        "even_blocks": {
+          "n": 16,
+          "passes": [
+            15,
+            15
+          ],
+          "seconds": [
+            217.0756879000037,
+            307.87597580000875
+          ],
+          "tokens": [
+            6218,
+            6061
+          ],
+          "seconds_per_pass": [
+            14.471712526666913,
+            20.525065053333915
+          ],
+          "seconds_per_pass_ratio": 0.7050751112877107,
+          "accuracy_delta_pp": 0.0,
+          "wall_ratio": 0.7050751112877107,
+          "token_ratio": 1.0259033162844415,
+          "wins_only": [
+            1,
+            1
+          ],
+          "first_faster": 14,
+          "ties": 0,
+          "median_wall_delta_s": -4.825680200003262
+        },
+        "odd_blocks": {
+          "n": 16,
+          "passes": [
+            14,
+            15
+          ],
+          "seconds": [
+            224.5130879999997,
+            353.71324299999833
+          ],
+          "tokens": [
+            6591,
+            7163
+          ],
+          "seconds_per_pass": [
+            16.036649142857122,
+            23.580882866666556
+          ],
+          "seconds_per_pass_ratio": 0.6800699207715498,
+          "accuracy_delta_pp": -6.25,
+          "wall_ratio": 0.6347319260534465,
+          "token_ratio": 0.9201451905626135,
+          "wins_only": [
+            0,
+            1
+          ],
+          "first_faster": 15,
+          "ties": 0,
+          "median_wall_delta_s": -8.911451750005654
+        },
+        "drop_slowest_decile": {
+          "n": 28,
+          "passes": [
+            26,
+            28
+          ],
+          "seconds": [
+            349.43322289999924,
+            499.58231410000735
+          ],
+          "tokens": [
+            10175,
+            9927
+          ],
+          "seconds_per_pass": [
+            13.439739342307663,
+            17.84222550357169
+          ],
+          "seconds_per_pass_ratio": 0.7532546508627677,
+          "accuracy_delta_pp": -7.142857142857143,
+          "wall_ratio": 0.6994507472297128,
+          "token_ratio": 1.0249823713105672,
+          "wins_only": [
+            0,
+            2
+          ],
+          "first_faster": 25,
+          "ties": 0,
+          "median_wall_delta_s": -5.33947574999911
+        },
+        "omit_resumed_block_6": {
+          "n": 31,
+          "passes": [
+            28,
+            29
+          ],
+          "seconds": [
+            432.60117320000427,
+            650.1685803000073
+          ],
+          "tokens": [
+            12544,
+            13036
+          ],
+          "seconds_per_pass": [
+            15.450041900000153,
+            22.419606217241633
+          ],
+          "seconds_per_pass_ratio": 0.6891308326422974,
+          "accuracy_delta_pp": -3.225806451612903,
+          "wall_ratio": 0.6653677004822182,
+          "token_ratio": 0.9622583614605708,
+          "wins_only": [
+            1,
+            2
+          ],
+          "first_faster": 28,
+          "ties": 0,
+          "median_wall_delta_s": -6.0055615000092075
+        }
+      }
+    }
+  }
+}
