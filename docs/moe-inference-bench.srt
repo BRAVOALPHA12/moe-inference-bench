@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:02,728
+Can four experts beat eight at writing code?
+
+2
+00:00:03,332 --> 00:00:05,735
+These experts are small neural networks
+
+3
+00:00:05,735 --> 00:00:07,605
+inside a single AI model.
+
+4
+00:00:08,046 --> 00:00:10,449
+For each token, a little chunk of text,
+
+5
+00:00:10,449 --> 00:00:12,759
+the model picks which experts to use.
+
+6
+00:00:13,363 --> 00:00:15,476
+I ran the same two hundred and fifty-six
+
+7
+00:00:15,476 --> 00:00:17,426
+coding problems both ways.
+
+8
+00:00:17,426 --> 00:00:19,214
+How many solutions passed?
+
+9
+00:00:19,214 --> 00:00:21,153
+How much time did each pass cost?
+
+10
+00:00:21,594 --> 00:00:23,405
+Then one answer caught my eye.
+
+11
+00:00:24,208 --> 00:00:27,691
+What did a hundred and seventy-two extra tokens buy us?
+
+12
+00:00:27,691 --> 00:00:29,398
+A math lesson I never ordered.
+
+13
+00:00:30,210 --> 00:00:33,519
+I asked for a Python function to average cubes.
+
+14
+00:00:33,519 --> 00:00:37,269
+One, eight, twenty-seven. Average? Twelve.
+
+15
+00:00:37,443 --> 00:00:42,145
+On my RTX thirty-sixty, I ran Qwen with CPU offload.
+
+16
+00:00:42,145 --> 00:00:44,850
+Then I cut the active experts from eight to four.
+
+17
+00:00:45,454 --> 00:00:48,322
+Tokens flew out thirty-nine percent faster.
+
+18
+00:00:48,322 --> 00:00:51,445
+Trouble was, we got almost four times as many.
+
+19
+00:00:51,445 --> 00:00:53,894
+Time per pass jumped eighty-five percent.
+
+20
+00:00:54,498 --> 00:00:58,156
+So I tried a shortcut. Same prompt. Same routing.
+
+21
+00:00:58,156 --> 00:01:00,512
+Let it finish, or stop at the first code fence
+
+22
+00:01:00,512 --> 00:01:01,917
+that starts on a new line.
+
+23
+00:01:02,358 --> 00:01:05,447
+Our function passed all three tests either way.
+
+24
+00:01:05,447 --> 00:01:08,779
+Skip the lecture, save five point four four seconds.
+
+25
+00:01:08,779 --> 00:01:09,696
+Tempting, right?
+
+26
+00:01:10,207 --> 00:01:13,086
+That’s this dot. Full reply time along the bottom.
+
+27
+00:01:13,086 --> 00:01:14,909
+Early stop time up the side.
+
+28
+00:01:14,909 --> 00:01:17,010
+Below the diagonal, we save time.
+
+29
+00:01:17,289 --> 00:01:20,389
+Now add all two hundred and fifty-six problems.
+
+30
+00:01:20,389 --> 00:01:23,024
+Stopping was faster on two hundred and twelve.
+
+31
+00:01:23,024 --> 00:01:24,998
+But how many programs actually worked?
+
+32
+00:01:25,439 --> 00:01:28,434
+I divided total request time, failures included,
+
+33
+00:01:28,434 --> 00:01:30,722
+by the number of passing programs.
+
+34
+00:01:30,722 --> 00:01:32,939
+Fifty-two percent less time per pass!
+
+35
+00:01:33,380 --> 00:01:35,563
+Ready to ship? Zoom in on this dot.
+
+36
+00:01:35,563 --> 00:01:37,223
+Fourteen seconds faster.
+
+37
+00:01:37,223 --> 00:01:38,500
+And the program’s gone.
+
+38
+00:01:38,825 --> 00:01:41,042
+This time the model explained first.
+
+39
+00:01:41,042 --> 00:01:42,935
+Our stop rule saw the opening fence
+
+40
+00:01:42,935 --> 00:01:44,038
+and called it a day.
+
+41
+00:01:44,479 --> 00:01:47,648
+On HumanEval, stopping saved forty-three percent per pass
+
+42
+00:01:47,648 --> 00:01:50,911
+with four experts. Again, we lost one pass.
+
+43
+00:01:50,911 --> 00:01:52,780
+With eight? No clear speedup.
+
+44
+00:01:53,221 --> 00:01:56,496
+Why? We trimmed just half a percent of the tokens.
+
+45
+00:01:56,496 --> 00:01:58,086
+There was barely a lecture to skip.
+
+46
+00:01:58,527 --> 00:02:01,279
+My next test? Detect the opening fence.
+
+47
+00:02:01,279 --> 00:02:04,216
+Stop at the closing one. Then check both metrics.
+
+48
+00:02:04,216 --> 00:02:06,329
+Cut the lecture. Keep the answer.

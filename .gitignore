@@ -72,6 +72,7 @@ build/
 *.kdbx
 *.token
 *.mp4
+!/docs/moe-inference-bench.mp4
 *.wav
 *.mp3
 *.dll

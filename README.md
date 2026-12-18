@@ -2,7 +2,11 @@
 
 **39% faster token generation. 85% more time per passing solution.** What happened between the first token and the last?
 
-![Four experts versus eight on 256 MBPP tasks. Median throughput rose from 25.32 to 35.28 tokens per second, but output grew 3.87 times and time per passing solution rose from 7.49 to 13.85 seconds.](docs/speed.gif)
+[![Watch the benchmark walkthrough. Four experts versus eight on 256 MBPP tasks. Median throughput rose from 25.32 to 35.28 tokens per second, but output grew 3.87 times and time per passing solution rose from 7.49 to 13.85 seconds.](docs/speed.gif)](docs/moe-inference-bench.mp4)
+
+**[▶ Can four experts beat eight at writing code?](docs/moe-inference-bench.mp4)** · 2:07 · Narrated with captions · [Download MP4 (17.7 MB)](https://github.com/BRAVOALPHA12/moe-inference-bench/raw/refs/heads/main/docs/moe-inference-bench.mp4) · [Subtitles](docs/moe-inference-bench.srt)
+
+Follow one coding problem from the prompt to the test results, then see why the same shortcut saved 5.44 seconds on one task and cut off the entire program on another.
 
 Use this toolkit to compare **local LLMs on your own tasks** with llama.cpp. Change how many experts a mixture-of-experts model uses per token, compare GGUF models, or test how often you get a correct answer before a deadline.
 
