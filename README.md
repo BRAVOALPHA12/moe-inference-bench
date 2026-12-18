@@ -1,44 +1,105 @@
 # MoE Inference Bench
 
-Benchmark **local LLM inference** by how often a model returns a correct answer before a deadline. Compare routing settings on one mixture-of-experts model or run several GGUF models against identical prompts with llama.cpp.
+**39% faster token generation. 85% more time per passing solution.** What happened between the first token and the last?
 
-![HumanEval deadline replay. At five seconds, four experts pass 35 tasks and eight pass six. At fifteen seconds, eight lead with 127 passes versus 106.](docs/deadlines.gif)
+![Four experts versus eight on 256 MBPP tasks. Median throughput rose from 25.32 to 35.28 tokens per second, but output grew 3.87 times and time per passing solution rose from 7.49 to 13.85 seconds.](docs/speed.gif)
 
-Each lit mark is one of 164 Python tasks with a complete response that passed the withheld tests within the displayed time budget. The animation replays [measured request times](evidence/business.json). The tests ran offline. This is the original HumanEval run with normal generation.
+Use this toolkit to compare **local LLMs on your own tasks** with llama.cpp. Change how many experts a mixture-of-experts model uses per token, compare GGUF models, or test how often you get a correct answer before a deadline.
 
-**Start here** · [Replay without a GPU](#a-result-you-can-check-without-a-gpu) · [Use your own models](#run-your-own-models) · [Trial design](PROTOCOL.md) · [Results](RESULTS.md) · [Apache 2.0](LICENSE)
+[Run your own models](#run-your-own-models) · [Replay without a GPU](#a-result-you-can-check-without-a-gpu) · [Technical graphs](#technical-graphs) · [Full results](RESULTS.md) · [Apache 2.0](LICENSE)
 
 ## A result you can check without a GPU
 
-On a 6 GiB RTX 3060 Laptop GPU, four routed experts decoded 39% faster and used **85% more total request time per passing program** than eight experts on MBPP. The same configuration used less time per success on two smaller samples. See [the local results and limitations](RESULTS.md), including the first-block grading check.
+We ran Qwen4-35B-A3B (UD-IQ2_XS) on a 6 GiB RTX 3060 Laptop GPU with CPU expert offload. On the same 256 graded MBPP programming problems, four active experts produced **76,955 tokens** against **19,908** with eight. Median decoding speed rose from 25.32 to 35.28 tokens per second, but there were nearly four times as many tokens to generate.
+
+Replay the [saved measurements](evidence/rtx3060.json) without model weights, a server, or an external dataset.
 
 ```sh
 uv run --no-project --with-requirements requirements-extras.txt python audit.py evidence/rtx3060.json results/replay
 ```
 
-This replays the paired analysis from 321 rows of measurements. It needs no weights, model server or external dataset. The saved [audit](evidence/rtx3060-audit.json) includes paired intervals, block intervals and sensitivity checks.
+### Count the time spent on failures
+
+![Running MBPP totals. Four experts spent 2,714.1 seconds on 196 passes. Eight spent 1,596.3 seconds on 213 passes.](docs/cost.gif)
+
+**Seconds per pass** divides the time spent on all graded attempts by the number of passing programs. This measures the cost of useful output across a workload. A single user’s wait is better described by the [request latency distribution](#technical-graphs).
+
+### Check which problems changed
+
+![256 cells showing paired outcomes. Both configurations passed 180 problems, only four passed 16, only eight passed 33, and neither passed 27.](docs/paired.gif)
+
+Eight experts passed 17 more problems overall. That net difference hides **49 problems where the outcome changed**. Switching to eight gained 33 passes and lost 16. If a particular task matters to your product, check its result individually.
 
 ## Does stopping early help?
 
-I compared full replies with a stop at the first code fence following a newline. I tested the first Python block in **both** versions. On MBPP with four experts, time per passing program fell by 52%. On HumanEval, it fell by 43%. Each time, one fewer program passed. With eight experts, HumanEval showed no clear time savings.
+A code block usually ends with a marker on a new line. What happens if the server stops as soon as it sees that marker?
 
-Replay all four comparisons from the [compact measurements](evidence/early-stop.json) on a CPU.
+![MBPP 422 and 125 with four experts. Cutting the explanation saved 5.44 seconds on the calculator. Cutting before the program turned a pass into a failure.](docs/stop.gif)
+
+On **MBPP 422**, the model wrote a working calculator first. On **MBPP 125**, it explained its plan first. The same marker opened the program in the second reply, so the shortcut returned only the explanation.
+
+We generated fresh full and stopped replies, then tested the **first Python block in both**. The original run above graded the longest block. Compare the columns within each experiment.
+
+| Task set | Active experts | Seconds per pass, full → stopped | Passes, full → stopped |
+| --- | ---: | ---: | ---: |
+| MBPP · 256 graded | 4 | 13.52 → **6.44** | 190 → 189 |
+| MBPP · 256 graded | 8 | 6.77 → **6.02** | 213 → 213 |
+| HumanEval · 164 graded | 4 | 14.05 → **8.06** | 133 → 132 |
+| HumanEval · 164 graded | 8 | 10.81 → **10.91** | 153 → 153 |
+
+### Why did the savings disappear with eight experts?
+
+![Early stopping removed 50.8% of HumanEval output tokens with four experts and 0.5% with eight. On MBPP it removed 62.4% and 19.9% respectively.](docs/trim.gif)
+
+On HumanEval, early stopping removed **28,696 tokens** with four experts and just **164 tokens** with eight. The eight-expert setting left little text to cut, and its timing difference was within the [paired uncertainty interval](#technical-graphs).
+
+Recompute all four comparisons from the [compact measurements](evidence/early-stop.json).
 
 ```sh
 uv run --no-project --with-requirements requirements-extras.txt python replay_stop.py
 ```
 
-See [the paired results and two failure cases](RESULTS.md#early-stopping) and [the trial protocol](PROTOCOL.md).
+See the [paired results and failure cases](RESULTS.md#early-stopping) and [trial protocol](PROTOCOL.md).
 
 ## Correct answers within a deadline
 
-Try the [business decision replay](BUSINESS.md) to compare two review policies on 64 financial tables and two response deadlines on 164 Python problems. The replay includes a check of the two reference labels that drove the review decision.
+![HumanEval deadline replay. At five seconds, four experts pass 35 tasks and eight pass six. At fifteen seconds, eight lead with 127 passes versus 106.](docs/deadlines.gif)
+
+**How long will your user wait?** At five seconds, four experts delivered 35 passing answers against six. At fifteen seconds, eight experts led 127 to 106. Each mark is one of 164 HumanEval tasks. The timer stops when the full response arrives. Tests ran offline. These are [original full replies](evidence/business.json) without early stopping.
+
+Try the [business decision replay](BUSINESS.md) for these deadlines and two review policies on 64 financial tables.
 
 ```sh
-uv run --no-project python decisions.py evidence/business.json --sensitivity evidence/finqa-sensitivity.json
+uv run --no-project python decisions.py evidence/business.json --sensitivity evidence/finqa-sensitivity.json --deadlines 5 15 30
 ```
 
-How often does the model solve a problem in 15 seconds? The [cross-domain protocol](DOMAINS.md) compares four and eight experts on Python programming, science questions and financial tables. It also measures how the result changes when you ask for an explanation or supply evidence.
+The [cross-domain protocol](DOMAINS.md) also covers science questions, supplied evidence and prompts that request explanations.
+
+## Technical graphs
+
+### How long do users wait?
+
+![Empirical cumulative distribution of full request times. At the 90th percentile four experts took 26.78 seconds and eight took 11.66 seconds.](docs/latency.png)
+
+**Follow the dots down to the time axis.** With eight experts, 90% of replies finished within **11.66 seconds**. With four, it took **26.78 seconds** to reach the same mark. Both successful and failed attempts count.
+
+### How closely does output length track latency?
+
+![Paired scatter plot of changes in tokens and seconds for 256 tasks. Four experts generated more tokens but finished sooner on 32 problems.](docs/length-time.png)
+
+**Each dot is one problem.** The 195 dots right of center are tasks where four experts generated more tokens than eight. Of those, **163 finished later** (orange, above zero) and **32 finished sooner** (cyan, below zero).
+
+Both plots use 256 graded MBPP pairs. The [timing audit](RESULTS.md#where-the-extra-time-went) includes one extra prompt whose reference program exhausted its grading budget.
+
+### How much uncertainty is there?
+
+![Time per pass ratios and paired bootstrap intervals. Four experts cost more on MBPP but less on small GSM8K and MMLU samples. Only the eight-expert HumanEval stop interval crosses one.](docs/intervals.png)
+
+**The 1× line means a tie.** Dots to its left favor four experts in the top group and early stopping in the bottom group. The horizontal bars show 95% intervals from resampling the same problem pairs 20,000 times.
+
+Early stopping saved time per pass in **three of four comparisons**. The bar for HumanEval with eight experts crosses 1×, so the data show no clear time savings there.
+
+The GSM8K and MMLU samples have only 32 problems each. See [the saved audit](evidence/rtx3060-audit.json), [statistical scope](RESULTS.md#statistical-scope) and [how to rebuild the graphics](CONTRIBUTING.md#readme-graphics).
 
 ## Run your own models
 
